@@ -3,6 +3,7 @@ title: Growth Stages
 aliases: ['Growth']
 layout: layouts/page.njk
 tags: ['type/garden']
+tint: sage
 started: 2023-01-01
 updated: 2024-10-02
 ---
