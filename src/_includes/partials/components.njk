@@ -22,6 +22,19 @@
     </div>
 {% endmacro %}
 
+{#
+One row of a listing: title, optional inline extras (tags, badges), a leader
+line, then right aligned trailing meta (date, rating).
+#}
+{% macro row(href, title, trailing, extras, external) %}
+    <li class="row">
+        <a class="row__title" href="{{ href }}"{% if external %} rel="noopener"{% endif %}>{{ title }}</a>
+        {% if extras %}<span class="row__extras">{{ extras | safe }}</span>{% endif %}
+        <span class="row__leader" aria-hidden="true"></span>
+        {% if trailing %}<span class="row__trailing">{{ trailing | safe }}</span>{% endif %}
+    </li>
+{% endmacro %}
+
 {# Sidebar Box with terminal style heading. Inspired by anil.recoil.org #}
 {% macro boxOpen(title) %}<section class="box"><h2 class="box__title"><span class="prompt" aria-hidden="true">&gt;_</span> {{ title }}</h2>{% endmacro %}
 {% macro boxClose() %}</section>{% endmacro %}

@@ -278,6 +278,57 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 .section-head__aside a { text-decoration: none; }
 .section-head__aside a:hover { color: var(--ink); }
 
+/* Rows with leader lines (zed.dev, iamrob.in) */
+.rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    padding: .45rem 0;
+    font-family: var(--mono);
+    font-size: .875rem;
+}
+
+.row[hidden] { display: none; }
+
+.row__title {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    min-width: 0;
+}
+
+.row__title:hover { text-decoration: underline; text-decoration-color: var(--rule-strong); }
+
+.row__extras {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .6rem;
+    font-size: .75rem;
+    color: var(--ink-3);
+}
+
+.row__leader {
+    flex: 1 1 2rem;
+    min-width: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    transform: translateY(-.3em);
+}
+
+.row__trailing {
+    flex: none;
+    font-size: .75rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
 /* ==========================================================================
    5. Articles (post layout, prose, toc and sidebar boxes)
    ========================================================================== */
