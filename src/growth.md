@@ -1,5 +1,7 @@
 ---
 title: Growth Stages
+aliases:
+  - Growth
 layout: layouts/page-post.njk
 hide_header_date: true
 index_navigation: growth-stages
