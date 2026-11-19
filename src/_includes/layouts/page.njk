@@ -1,12 +1,36 @@
-{% extends "layouts/base.njk" %}
+---
+layout: layouts/base-2026.njk
+---
 
-{% block content %}
-<article>
-    <header>
-        <h1>{{ title }}</h1>
-    </header>
-    <section>
-        {{ content | safe }}
-    </section>
-</article>
-{% endblock %}
+{% import "partials/components.njk" as ui %}
+{% set headings = content | tocHeadings %}
+{% set kicker = tags | specialTagValue('type') %}
+
+<div class="wrap">
+    {{ ui.hero(title, description, kicker) }}
+
+    <div class="page-layout{% if headings.length < 3 %} page-layout--no-toc{% endif %}">
+        <div class="prose">
+            {{ content | safe }}
+            {% if updated %}<p class="page-updated mono">Last updated <time datetime="{{ updated | dateToFormat('iso') }}">{{ updated | dateToFormat('long') }}</time></p>{% endif %}
+
+            {% if backlinks.length %}
+                {% include "components/backlinks.njk" %}
+            {% endif %}
+        </div>
+
+        {% if headings.length >= 3 %}
+            <aside class="page-aside">
+                <nav class="toc" aria-label="On this page">
+                    <p class="eyebrow">On this page</p>
+                    <ol>
+                        {% for h in headings %}<li class="toc__item toc__item--h{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}
+                        {% if backlinks.length %}
+                        <li class="toc__item toc__item--h2"><a href="#backlinks">Pages linking here</a></li>
+                        {% endif %}
+                    </ol>
+                </nav>
+            </aside>
+        {% endif %}
+    </div>
+</div>
