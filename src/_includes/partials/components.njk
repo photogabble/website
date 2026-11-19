@@ -14,6 +14,14 @@
     </header>
 {% endmacro %}
 
+{# Section heading with a count on the right and a dotted rule beneath #}
+{% macro sectionHead(title, aside, id) %}
+    <div class="section-head"{% if id %} id="{{ id }}"{% endif %}>
+        <h2>{{ title }}</h2>
+        {% if aside %}<span class="section-head__aside">{{ aside | safe }}</span>{% endif %}
+    </div>
+{% endmacro %}
+
 {# Sidebar Box with terminal style heading. Inspired by anil.recoil.org #}
 {% macro boxOpen(title) %}<section class="box"><h2 class="box__title"><span class="prompt" aria-hidden="true">&gt;_</span> {{ title }}</h2>{% endmacro %}
 {% macro boxClose() %}</section>{% endmacro %}

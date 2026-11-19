@@ -251,6 +251,33 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     .hero { grid-template-columns: 1fr; gap: 1rem; }
 }
 
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: .75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--rule-strong);
+}
+
+.section-head h2 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.section-head__aside {
+    font-family: var(--mono);
+    font-size: .8125rem;
+    color: var(--ink-3);
+    text-align: right;
+}
+
+.section-head__aside a { text-decoration: none; }
+.section-head__aside a:hover { color: var(--ink); }
+
 /* ==========================================================================
    5. Articles (post layout, prose, toc and sidebar boxes)
    ========================================================================== */
