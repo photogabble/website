@@ -255,6 +255,31 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
    5. Articles (post layout, prose, toc and sidebar boxes)
    ========================================================================== */
 
+.page-aside {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    font-size: .875rem;
+}
+
+.toc {
+    position: sticky;
+    top: 2rem;
+}
+
+.toc ol {
+    margin: .75rem 0 0;
+    padding: 0 0 0 1rem;
+    list-style: none;
+    border-left: 1px solid var(--rule);
+}
+
+.toc__item { padding: .2rem 0; line-height: 1.4; }
+.toc__item--h3 { padding-left: .85rem; font-size: .8125rem; }
+.toc a { text-decoration: none; color: var(--ink-2); }
+.toc a:hover, .toc a[aria-current] { color: var(--ink); }
+.toc a[aria-current] { font-weight: 600; }
+
 /* Prose */
 .prose {
     font-family: var(--serif);
@@ -377,9 +402,17 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 
 .page-layout--no-toc { grid-template-columns: minmax(0, var(--measure)); }
 
+@media (max-width: 70rem) {
+    .page-aside { grid-column: 2; }
+    .toc { position: static; }
+}
+
 @media (max-width: 52rem) {
     .page-layout { grid-template-columns: minmax(0, 1fr); }
+    .page-aside { grid-column: 1; }
 }
+
+.page-updated { margin-top: 3em; color: var(--ink-3); }
 
 /* ==========================================================================
    6. Digital Garden (books, films, quotes, network, etc)
