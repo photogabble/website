@@ -1,0 +1,22 @@
+---
+title: Digital Garden
+description: "See these posts I tend."
+tint: sage
+layout: layouts/base-2026.njk
+eleventyImport:
+  collections: ["type/stage"]
+---
+
+{% import "partials/components.njk" as ui %}
+
+<div class="wrap">
+    {{ ui.hero(title, description) }}
+
+    {{ ui.sectionHead('Growth stages', '<a href="/growth/">About growth →</a>') }}
+    <ol class="rows">
+        {% for key, stage in metadata.stages %}
+            {% set landing = collections['type/stage'] | whereKeyEquals('fileSlug', key) | first %}
+            {{ ui.row('/growth/' + key + '/', stage.icon + ' ' + stage.title, (collections['stage/' + key] or []).length + ' notes', landing.data.sidebar_title if landing else '') }}
+        {% endfor %}
+    </ol>
+</div>

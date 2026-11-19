@@ -55,6 +55,17 @@ export default {
       permalink: '/resources/bookmarks/'
     },
   },
+  /**
+   * Growth stages of a note, from `stage/{key}` tags.
+   * @see https://maggieappleton.com/garden-history
+   */
+  stages: {
+    seedling: {title: 'Seedling', icon: '🌱'},
+    budding: {title: 'Budding', icon: '🌿'},
+    evergreen: {title: 'Evergreen', icon: '🌳'},
+    ephemeral: {title: 'Ephemeral', icon: '🍂'},
+  },
+
   listGroups: {
     media: {
       title: 'Media',
