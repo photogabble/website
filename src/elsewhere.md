@@ -1,9 +1,6 @@
 ---
-layout: 'layouts/page-post.njk'
-hide_header_date: true
+layout: 'layouts/page.njk'
 title: "Elsewhere"
-folder: [me]
-index_navigation: slash-pages
 tags: ['type/info']
 ---
 

@@ -1,18 +1,9 @@
 ---
 title: About
-layout: 'layouts/page-post.njk'
-minimal_header: true
-index_navigation: about
+description: I am a "full stack" web developer from the UK, building interesting things with Vue.js, PHP, Golang and Node.
+layout: 'layouts/page.njk'
 tags: ['type/info']
 ---
-
-::: abstract
-I'm a "full stack" web developer from the UK currently building interesting things with Vue.js, PHP, Golang and Node.
-:::
-
-::: sidebar
-![Headshot of Simon Dann](/img/headshot.jpg "**Top** It's me, Simon Dann")
-:::
 
 I started playing with computers on an old Toshiba 386 luggable in the mid-nineties and have since been making websites for about 21 years.
 

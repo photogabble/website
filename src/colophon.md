@@ -1,14 +1,11 @@
 ---
 title: Colophon
-layout: 'layouts/page-post.njk'
-minimal_header: true
-index_navigation: about
+description: No website is an island; they are all built upon the combined effort of that which came before.
+layout: 'layouts/page.njk'
 tags: ['type/info']
 ---
 
-::: abstract
-No website is an island, they are all built upon the combined effort of that which came before. If they are lucky, they will inspire the next generation.
-:::
+If we are lucky, we will inspire the next generation.
 
 I began writing this version of the website in December 2024, having already spent the majority of the previous eight months rebuilding the website as a two column layout inspired by [Untapped Journal](https://www.untappedjournal.com/).
 
@@ -32,7 +29,7 @@ After reading [Maggie Appleton's](https://maggieappleton.com/) essay on the [Bri
 
 It was thanks to [Luke Mitchell's](https://www.interroban.gg/) website being open source, that I figured out how to use `simple-git` in order to display a history of changes for each page. The list style for my previous design was also inspired by their own and I genuinely have a fondness for their websites design.
 
-I stumbled across one of [Cassidy Williams](https://cassidoo.co/) tweets in 2020{%ya 2020 %} leading me to [her twitch channel](https://www.twitch.tv/cassidoo) and have been subscribed ever since. She doesn't stream as much as she used to, however that subscription opened access to her Discord and interactions with many wonderful, inspirational people who I enjoy chatting with daily.
+I stumbled across one of [Cassidy Williams](https://cassidoo.co/) tweets in 2020{% ya 2020 %} leading me to [her twitch channel](https://www.twitch.tv/cassidoo) and have been subscribed ever since. She doesn't stream as much as she used to, however that subscription opened access to her Discord and interactions with many wonderful, inspirational people who I enjoy chatting with daily.
 
 An honourable mention goes out to [Zach Leatherman](https://www.zachleat.com/) for building [11ty](https://www.11ty.dev/) and for answering the various questions I have thrown his way over the years. To continue working on a project like this, after so many years is inspirational on its own.
 

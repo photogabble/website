@@ -1,20 +1,14 @@
 ---
 title: Growth Stages
-aliases:
-  - Growth
-layout: layouts/page-post.njk
-hide_header_date: true
+aliases: ['Growth']
+layout: layouts/page.njk
 index_navigation: growth-stages
-tags:
-  - 'type/index'
-folder:
-  - writing
-  - {title: 'growth'}
+tags: ['type/info']
 started: 2023-01-01
-modified: 2024-10-02
+updated: 2024-10-02
 ---
 
-:::sidebar
+::: sidebar
     {% image 'img/growth.png' 'Planting a seed and watching it grow.' %}
 :::
 
@@ -28,8 +22,8 @@ I have always considered PhotoGabble to be a place where I publish my musings an
 
 When I first converted this website into a Digital Garden in 2023 I borrowed Maggie's horticultural metaphors for indicating how _"done"_ content is:
 
-- 🌱 _Seedlings_ for very rough and early ideas
-- 🌿 _Budding_ for work I've cleaned up and clarified
-- 🌳 _Evergreen_ for work that is reasonably complete
+- 🌱 [_Seedlings_](/growth/seedling/) for very rough and early ideas
+- 🌿 [_Budding_](/growth/budding/) for work I've cleaned up and clarified
+- 🌳 [_Evergreen_](/growth/evergreen/) for work that is reasonably complete
 
 Over time, I added two more to that list: [[Stubs]] as placeholders for content coming _"soon"_ and [[Ephemeral]] for point in time updates that will likely not be updated such as Journal entries.

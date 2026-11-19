@@ -1,14 +1,9 @@
 ---
-layout: layouts/page-post.njk
+layout: layouts/page.njk
 title: "/uses"
-titlePrefix: "Me"
-sub_title: "What's in my big bag of tools"
-sidebar_component: uses
-index_navigation: slash-pages
-hide_header_date: true
-folder: [me]
+description: "What's in my big bag of tools"
 tags: ['type/info']
-modified: 2025-08-14
+updated: 2025-08-14
 ---
 
 ::: abstract
@@ -22,11 +17,11 @@ A somewhat complete list of tools, applications, hardware and services that I us
   * **Motherboard**: ASUS ROG Strix AMD B650E-I mini-ITX
   * **Graphics**: NVIDIA GeForce RTX 970 4GB
   * **Case**: NZXT H1 v2
-* [[Lenovo ThinkPad P15 Gen 1]]
+* [[ Lenovo ThinkPad P15 Gen 1 ]]
   * **Processor**: Intel i7-10850H @ 2.70GHz
   * **Memory**: 64GB 2933MHz DDR4
   * **Graphics**: NVIDIA Quadro T1000 4GB
-* [[Lenovo x230 ThinkPad]]
+* [[ Lenovo x230 ThinkPad ]]
   * **Processor**: Intel i7-3520M @ 2.90Ghz
   * **Memory**: 16GB 1600Mhz DDR3
 * Apple 16" 2019 MacBook Pro
