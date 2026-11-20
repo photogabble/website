@@ -1,0 +1,20 @@
+---
+layout: layouts/base-2026.njk
+---
+{#
+  Landing page for a grouping of content such as a topic, series or growth stage.
+#}
+
+{% import "partials/components.njk" as ui %}
+
+<div class="wrap">
+    {{ ui.hero(title, (description or sub_title), kicker) }}
+
+    {% if content | trim %}
+        <div class="prose intro-blurb">{{ content | safe }}</div>
+    {% endif %}
+
+    {# TODO: add listings for button board, ordered series and bookmarks? #}
+
+    {{ ui.yearArchive(items, true) }}
+</div>

@@ -42,6 +42,32 @@ line, then right aligned trailing meta (date, rating).
     {{ row(item.url, item.data.title, '<time datetime="' + (item.date | dateToFormat('ymd')) + '">' + (item.date | dateToFormat(dateFormat or 'dayMonth')) + '</time>', extras) }}
 {% endmacro %}
 
+{# Year grouped archive with a sticky year jump list in the gutter (brandur.org) #}
+{% macro yearArchive(items, showType) %}
+    {% set groups = items | groupByYear %}
+    <div class="archive">
+        {% if groups.length > 1 %}
+            <nav class="archive__years" aria-label="Jump to year">
+                <ol>
+                    {% for group in groups %}<li><a href="#y{{ group.year }}">{{ group.year }}</a></li>{% endfor %}
+                </ol>
+            </nav>
+        {% endif %}
+        <div class="archive__groups">
+            {% for group in groups %}
+                <section class="archive__group" aria-labelledby="y{{ group.year }}">
+                    {{ sectionHead(group.year, group.items.length | plural('entry', 'entries'), 'y' + group.year) }}
+                    <ol class="rows">
+                        {% for item in group.items %}{{ postRow(item, showType) }}{% endfor %}
+                    </ol>
+                </section>
+            {% else %}
+                <p class="empty">Nothing here yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endmacro %}
+
 {# Sidebar Box with terminal style heading. Inspired by anil.recoil.org #}
 {% macro boxOpen(title) %}<section class="box"><h2 class="box__title"><span class="prompt" aria-hidden="true">&gt;_</span> {{ title }}</h2>{% endmacro %}
 {% macro boxClose() %}</section>{% endmacro %}

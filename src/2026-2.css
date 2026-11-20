@@ -340,6 +340,37 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     .row__trailing { order: -1; flex-basis: 100%; }
 }
 
+/* Year archive with sticky jump list (brandur.org) */
+.archive {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 2.5rem;
+}
+
+.archive__years ol {
+    position: sticky;
+    top: 2rem;
+    margin: 0;
+    padding: .25rem 1.5rem 0 0;
+    list-style: none;
+    border-right: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: .8125rem;
+    line-height: 2;
+}
+
+.archive__years a { text-decoration: none; color: var(--ink-2); }
+.archive__years a:hover { color: var(--ink); }
+
+.archive__groups { display: grid; gap: 3rem; grid-column: 2; }
+.archive__group { scroll-margin-top: 2rem; }
+
+@media (max-width: 44rem) {
+    .archive { grid-template-columns: 1fr; }
+    .archive__years { display: none; }
+    .archive__groups { grid-column: 1; }
+}
+
 .pills {
     display: flex;
     flex-wrap: wrap;
