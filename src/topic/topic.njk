@@ -1,27 +1,28 @@
 ---js
 {
+    layout: 'layouts/base-2026.njk',
+    tint: 'sage',
     pagination: {
-        data: "collections.topics",
+        data: 'collections.topics',
         size: 1,
-        alias: "topic",
-        before(paginationData, fullData) {
-            return paginationData.filter((topic) => {
-                return typeof topic.page === 'undefined';
-            });
-        }
+        alias: 'topic',
+        // Filter out any topics that have a landing page defined in content/taxonomy/topics.
+        before: topics => topics.filter(topic => !topic.page),
+    },
+    eleventyComputed: {
+        title: data => `#${data.topic.name}`,
     },
     permalink: "{{ topic.permalink }}/",
-    folder: ['topic'],
-    page_type: 'topic'
 }
 ---
-{% extends "layouts/page-index.njk" %}
 
-{% set title = topic.name %}
-{% set sidebar_items = topic.items | reverse %}
-{% set sidebar_component = 'list-table-grouped' %}
-{% set stats = topic.items | collectionStats %}
-
-{% set content %}
-    {% include "components/partials/article-footer-statistics.njk" %}
-{% endset %}
+{% import "partials/components.njk" as ui %}
+<div class="wrap">
+    {{ ui.hero(title, topic.items.length + ' pages tagged with this topic.', '<a href="/topic/">Topic</a>') }}
+    {{ ui.yearArchive(topic.items, true) }}
+    {# TODO: refactor collection stats for topics... #}
+    {#
+        {% set stats = topic.items | collectionStats %}
+        {% include "components/partials/article-footer-statistics.njk" %}
+    #}
+</div>

@@ -5,33 +5,20 @@
  * an extensive personal history that I would like to share.
  */
 export default {
-  // Do not show related notes
-  show_related: false,
-  // Do not show prev/next links
-  show_prev_next: false,
-  // Do not include in RSS Feed
-  excludeFromFeed: true,
   // Tagged as special topic type, these aren't regular pages
   tags: ['type/topic'],
-  // Do not display page meta data
-  hide_meta: true,
-  folder: ['topic'],
-  // TODO: does this need setting at the taxonomy folder level?
-  layout: 'layouts/page-index.njk',
-  sidebar_component: 'list-table-grouped',
-
+  tint: 'sage',
   eleventyComputed: {
+    kicker: () => '<a href="/topic/">Topic</a>',
+    // todo: not sure if this is used
     statistics_collection(data) {
       return data.collections.topics.find(({topic}) => topic === (data.topic ?? data.title));
     },
-    permalink(data) {
-      return `topic/${data.page.fileSlug}/`;
+    description: 'Hello <strong>World</strong>',
+    permalink: data => `/topic/${data.page.fileSlug}/`,
+    items(data) {
+      const name = data.topic ?? data.title;
+      return (data.collections.topics ?? []).find(topic => topic.name === name)?.items ?? [];
     },
-    sidebar_title(data) {
-      return 'Writing tagged as “' + (data.topic || data.title) + '”'
-    },
-    sidebar_topic(data) {
-      return data.topic || data.title;
-    }
   },
 }
