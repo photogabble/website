@@ -55,6 +55,50 @@ export default {
       permalink: '/resources/bookmarks/'
     },
   },
+
+  /**
+   * Content types of writing. The key matches the `type/{key}` tag set by each
+   * folder's 11tydata file. Queried by `typeMeta` filter.
+   */
+  types: {
+    essay: {
+      title: 'Essays',
+      singular: 'Essay',
+      permalink: '/essays/',
+      description: 'Longform writing on ideas I am invested in and have spent time thinking about.',
+    },
+    tutorial: {
+      title: 'Tutorials',
+      singular: 'Tutorial',
+      permalink: '/tutorials/',
+      description: 'How-to guides and tutorial series; an attempt at spreading what I know.',
+    },
+    noteworthy: {
+      title: 'Noteworthy',
+      singular: 'Noteworthy',
+      permalink: '/noteworthy/',
+      description: 'Interesting things I have found, made or learned that I want to share.',
+    },
+    thought: {
+      title: 'Thoughts',
+      singular: 'Thought',
+      permalink: '/thoughts/',
+      description: 'Quick, weakly held ideas on things I haven’t fully worked out yet.',
+    },
+    glossary: {
+      title: 'Glossary',
+      singular: 'Glossary term',
+      permalink: '/glossary/',
+      description: 'Definitions of phrases as I understand and use them.',
+    },
+    changelog: {
+      title: 'Changelog',
+      singular: 'Release note',
+      permalink: '/changelog/',
+      description: 'Release notes for this website, it is never finished.',
+    },
+  },
+
   /**
    * Growth stages of a note, from `stage/{key}` tags.
    * @see https://maggieappleton.com/garden-history

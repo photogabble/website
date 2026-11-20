@@ -35,6 +35,13 @@ line, then right aligned trailing meta (date, rating).
     </li>
 {% endmacro %}
 
+{# Writing listing row, shows the content type when `showType` is set #}
+{% macro postRow(item, showType, dateFormat) %}
+    {% set type = item.data.tags | specialTagValue('type') %}
+    {% set extras %}{% if showType and type %}<span class="badge">{{ (type | typeMeta).singular or type }}</span>{% endif %}{% if item.data.draft %}<span class="badge badge--draft">Draft</span>{% endif %}{% endset %}
+    {{ row(item.url, item.data.title, '<time datetime="' + (item.date | dateToFormat('ymd')) + '">' + (item.date | dateToFormat(dateFormat or 'dayMonth')) + '</time>', extras) }}
+{% endmacro %}
+
 {# Sidebar Box with terminal style heading. Inspired by anil.recoil.org #}
 {% macro boxOpen(title) %}<section class="box"><h2 class="box__title"><span class="prompt" aria-hidden="true">&gt;_</span> {{ title }}</h2>{% endmacro %}
 {% macro boxClose() %}</section>{% endmacro %}
