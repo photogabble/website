@@ -1,0 +1,6 @@
+{# Pill cloud of topics with counts; pass `topicLimit` to cap the number shown #}
+<ul class="pills">
+    {% for topic in collections.topics | whereKeyFalse('isSpecialTag') | limit(topicLimit or 40) %}
+        <li><a class="pill" href="{{ topic.permalink }}">#{{ topic.name }} <span class="pill__count">{{ topic.items.length }}</span></a></li>
+    {% endfor %}
+</ul>

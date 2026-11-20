@@ -4,7 +4,7 @@ description: "See these posts I tend."
 tint: sage
 layout: layouts/base-2026.njk
 eleventyImport:
-  collections: ["type/stage"]
+  collections: ["topics", "type/stage"]
 ---
 
 {% import "partials/components.njk" as ui %}
@@ -13,10 +13,16 @@ eleventyImport:
     {{ ui.hero(title, description) }}
 
     {{ ui.sectionHead('Growth stages', '<a href="/growth/">About growth →</a>') }}
-    <ol class="rows">
+    <ol class="rows" style="margin: 0 0 3.5rem;">
         {% for key, stage in metadata.stages %}
             {% set landing = collections['type/stage'] | whereKeyEquals('fileSlug', key) | first %}
             {{ ui.row('/growth/' + key + '/', stage.icon + ' ' + stage.title, (collections['stage/' + key] or []).length + ' notes', landing.data.sidebar_title if landing else '') }}
         {% endfor %}
     </ol>
+
+    {{ ui.sectionHead('Most tended topics', '<a href="/topic/">All ' + collections.topics.length + ' topics →</a>') }}
+    {% include "partials/topic-cloud.njk" %}
+
+    {{ ui.sectionHead('Recently planted', '<a href="/writing/">All writing →</a>') }}
+    {# TODO: item list table component... #}
 </div>
