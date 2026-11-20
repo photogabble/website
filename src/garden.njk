@@ -4,7 +4,7 @@ description: "See these posts I tend."
 tint: sage
 layout: layouts/base-2026.njk
 eleventyImport:
-  collections: ["topics", "type/stage"]
+  collections: ["allWriting", "topics", "type/stage"]
 ---
 
 {% import "partials/components.njk" as ui %}
@@ -24,5 +24,9 @@ eleventyImport:
     {% include "partials/topic-cloud.njk" %}
 
     {{ ui.sectionHead('Recently planted', '<a href="/writing/">All writing →</a>') }}
-    {# TODO: item list table component... #}
+    <ol class="rows">
+        {% for item in collections.allWriting | notTagged('stage/stub') | limit(8) %}
+            {{ ui.postRow(item, true, 'short') }}
+        {% endfor %}
+    </ol>
 </div>
