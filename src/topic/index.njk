@@ -1,0 +1,17 @@
+---
+title: All Topics
+description: A Hazelnut in Every Bite.
+tint: sage
+layout: layouts/base-2026.njk
+tags: ["type/index"]
+---
+
+{% import "partials/components.njk" as ui %}
+
+<div class="wrap">
+    {{ ui.hero(title, description, '<a href="/garden/">Garden</a>') }}
+    <p class="topic__blurb">For the longest time I constrained my writing to a handful of categories: <a href="/topic/programming/">Programming</a>, <a href="/topic/games/">Games</a>, <a href="/tutorials/">Tutorials</a>, <a href="/topic/blogging/">Blogging</a>, <a href="/topic/tools-and-resources/">Tools & Resources</a> and <a href="/topic/pixel-art/">Pixel Art</a>. When converting PhotoGabble into a <a href="/garden">Digital Garden</a> I decided to drop that restriction and allow a variety of topics to be discussed.</p>
+
+    {% set topicLimit = 1000 %}
+    {% include "partials/topic-cloud.njk" %}
+</div>
