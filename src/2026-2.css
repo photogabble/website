@@ -247,11 +247,7 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     align-self: flex-end;
 }
 
-.topic__blurb {
-    font-family: var(--mono);
-    font-size: .975rem;
-    line-height: 1.85;
-    color: var(--ink-2);
+.intro-blurb {
     margin: 0 0 3rem;
 }
 
