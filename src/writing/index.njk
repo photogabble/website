@@ -7,17 +7,17 @@ eleventyImport:
 ---
 {% import "partials/components.njk" as ui %}
 
-{% set filteredItems = collections.allWriting | notTagged('stage/stub') %}
+{% set items = collections.allWriting | notTagged('stage/stub') %}
 
 <div class="wrap">
     {{ ui.masthead(title, description + ' Also available as an <a href="' + metadata.feedUrl + '">Atom feed</a>.') }}
 
     <nav class="filter-nav" aria-label="Writing types">
-        <a href="/writing/" aria-current="page">All <span class="count">{{ filteredItems.length }}</span></a>
+        <a href="/writing/" aria-current="page">All <span class="count">{{ items.length }}</span></a>
         {% for key, type in metadata.types %}
             <a href="{{ type.permalink }}">{{ type.title }} <span class="count">{{ ((collections['type/' + key] or []) | notTagged('stage/stub')).length }}</span></a>
         {% endfor %}
     </nav>
 
-    {{ ui.yearArchive(filteredItems, true) }}
+    {{ ui.yearArchive(items, true) }}
 </div>

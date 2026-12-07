@@ -96,6 +96,7 @@ export default {
       singular: 'Release note',
       permalink: '/changelog/',
       description: 'Release notes for this website, it is never finished.',
+      infoPartial: true,
     },
   },
 

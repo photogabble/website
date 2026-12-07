@@ -1,0 +1,31 @@
+---js
+{
+  layout: 'layouts/base-2026.njk',
+  pagination: {
+    data: 'metadata.types',
+    size: 1,
+    alias: 'typeKey',
+  },
+  eleventyComputed: {
+    title: data => data.metadata.types[data.typeKey].title,
+    description: data => data.metadata.types[data.typeKey].description,
+  },
+  permalink: data => data.metadata.types[data.typeKey].permalink,
+}
+---
+{% import "partials/components.njk" as ui %}
+{% set type = metadata.types[typeKey] %}
+{% set items = (collections['type/' + typeKey] or []) | notTagged('stage/stub') %}
+
+<div class="wrap">
+    {{ ui.masthead(type.title, type.description) }}
+
+    <nav class="filter-nav" aria-label="Writing types">
+        <a href="/writing/">All <span class="count">{{ (collections.allWriting | notTagged('stage/stub')).length }}</span></a>
+        {% for key, t in metadata.types %}
+            <a href="{{ t.permalink }}"{% if key == typeKey %} aria-current="page"{% endif %}>{{ t.title }} <span class="count">{{ ((collections['type/' + key] or []) | notTagged('stage/stub')).length }}</span></a>
+        {% endfor %}
+    </nav>
+
+    {{ ui.yearArchive(items, false) }}
+</div>
