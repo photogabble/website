@@ -92,7 +92,7 @@ export default {
       description: 'Definitions of phrases as I understand and use them.',
     },
     changelog: {
-      title: 'Changelog',
+      title: 'CHANGELOG',
       singular: 'Release note',
       permalink: '/changelog/',
       description: 'Release notes for this website, it is never finished.',
