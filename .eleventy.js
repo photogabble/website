@@ -112,7 +112,7 @@ export default async function (eleventyConfig) {
       return {
         words: stats.words,
         time: stats.text,
-        text: `~${words} words, about a ${stats.text}`
+        text: `~${words} words, ${Math.round(stats.minutes)} min`
       };
     }
   });
