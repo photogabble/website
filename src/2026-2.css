@@ -255,6 +255,31 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     .hero { grid-template-columns: 1fr; gap: 1rem; }
 }
 
+/* Masthead: centred serif title based upon brandur.org */
+.masthead {
+    text-align: center;
+    max-width: 44rem;
+    margin: 0 auto clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.masthead h1 {
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+
+.masthead__standfirst {
+    margin-top: 1.5rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.masthead__standfirst a { font-weight: 600; font-style: normal; }
+
 .section-head {
     display: flex;
     justify-content: space-between;
@@ -383,6 +408,14 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     .archive__groups { grid-column: 1; }
 }
 
+.filter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-bottom: 3.5rem;
+}
+
 .pills {
     display: flex;
     flex-wrap: wrap;
@@ -394,6 +427,7 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 
 .pills[hidden] { display: none; }
 
+.filter-nav a,
 .pill {
     display: inline-flex;
     align-items: center;
@@ -409,14 +443,17 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     cursor: pointer;
 }
 
+.filter-nav a:hover,
 .pill:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
 
+.filter-nav a[aria-current],
 .pill[aria-pressed="true"] {
     background: var(--ink);
     color: var(--bg);
     box-shadow: none;
 }
 
+.count,
 .pill__count {
     font-size: .75em;
     padding: 0 .4em;
@@ -426,6 +463,7 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     opacity: .85;
 }
 
+.filter-nav a[aria-current] .count,
 .pill[aria-pressed="true"] .pill__count { background: color-mix(in srgb, var(--bg) 22%, transparent); }
 
 /* ==========================================================================

@@ -14,6 +14,14 @@
     </header>
 {% endmacro %}
 
+{# Centered serif page title with italic standfirst. Inspired by brandur.org #}
+{% macro masthead(title, description) %}
+    <header class="masthead">
+        <h1>{{ title }}</h1>
+        {% if description %}<p class="masthead__standfirst">{{ description | safe }}</p>{% endif %}
+    </header>
+{% endmacro %}
+
 {# Section heading with a count on the right and a dotted rule beneath #}
 {% macro sectionHead(title, aside, id) %}
     <div class="section-head"{% if id %} id="{{ id }}"{% endif %}>
@@ -42,7 +50,7 @@ line, then right aligned trailing meta (date, rating).
     {{ row(item.url, item.data.title, '<time datetime="' + (item.date | dateToFormat('ymd')) + '">' + (item.date | dateToFormat(dateFormat or 'dayMonth')) + '</time>', extras) }}
 {% endmacro %}
 
-{# Year grouped archive with a sticky year jump list in the gutter (brandur.org) #}
+{# Year grouped archive with a sticky year jump list in the gutter. Inspired by brandur.org #}
 {% macro yearArchive(items, showType) %}
     {% set groups = items | groupByYear %}
     <div class="archive">
