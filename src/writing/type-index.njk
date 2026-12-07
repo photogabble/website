@@ -27,5 +27,11 @@
         {% endfor %}
     </nav>
 
+    {% if type.infoPartial %}
+    <section class="prose intro-blurb">
+        {% include "partials/" + typeKey + ".njk" %}
+    </section>
+    {% endif %}
+
     {{ ui.yearArchive(items, false) }}
 </div>
