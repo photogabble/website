@@ -46,7 +46,7 @@ line, then right aligned trailing meta (date, rating).
 {# Writing listing row, shows the content type when `showType` is set #}
 {% macro postRow(item, showType, dateFormat) %}
     {% set type = item.data.tags | specialTagValue('type') %}
-    {% set extras %}{% if showType and type %}<span class="badge">{{ (type | typeMeta).singular or type }}</span>{% endif %}{% if item.data.draft %}<span class="badge badge--draft">Draft</span>{% endif %}{% endset %}
+    {% set extras %}{% if showType and type %}<span class="badge">{{ (type | typeMeta).singular or type }}</span>{% endif %}{% if item.data.draft %}<span class="badge badge--draft">Draft</span>{% endif %}{% if item.data.version %}<code class="version">v{{ item.data.version }}</code>{% endif %}{% endset %}
     {{ row(item.url, item.data.title, '<time datetime="' + (item.date | dateToFormat('ymd')) + '">' + (item.date | dateToFormat(dateFormat or 'dayMonth')) + '</time>', extras) }}
 {% endmacro %}
 
