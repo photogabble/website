@@ -1,60 +1,143 @@
-{% extends "layouts/base-2026.njk" %}
-
+---
+layout: layouts/base-2026.njk
+---
+{# TODO: rename to post.njk #}
+{% import "partials/components.njk" as ui %}
 {% set page_class = 'page__note' %}
 {% set ogtype = 'article' %}
 {% set readingTime = content | wordStats %}
 {% set filteredTags = tags | withoutTags('writing') | excludeSpecialTags(['type', 'resource']) | formatTagList(collections.topics) %}
 {% set type = page_type or tags | specialTagValue('type') %}
+{% set typeInfo = type | typeMeta %}
 {% set growthStage = tags | specialTagValue('stage') %}
+{% set stageInfo = metadata.stages[growthStage] %}
 
 {% if content_extra %}
     {% set content = [content, content_extra] | join %}
 {% endif %}
 
 {% set abstract = content | extractElementByQuery('.abstract') %}
-{% set footnotes = content | extractElementByQuery('section.footnotes') %}
 {% set sidebar = content | extractElementByQuery('.sidebar') %}
 
+{# TODO: remove toc_headings, its replaced by headings #}
 {% set toc_headings = toc_headings | default([]) %}
+
+{% set headings = content | tocHeadings %}
 
 {% if backlinks.length %}
     {% set backlinks_heading = { id: 'backlinks', text: 'Pages Linking Here' } %}
     {% set toc_headings = toc_headings | merge([backlinks_heading]) %}
+    {% set headings = headings | merge([backlinks_heading]) %}
 {% endif %}
+
+{# TODO: remove toc_content its replaced with hardcoded output below, also remove toc and rename tocHeadings to be toc once the plugin has been removed #}
 {% set toc_content = content | withHeadings(toc_headings) | toc %}
 
-{% block content %}
-<article {% if toc_content %}class="has-toc" {% endif %}data-pagefind-meta="type:{{ type }}" data-pagefind-filter="post">
-    <header>
-        <span>{{ type or 'Note' }}</span>
-        <h1 class="title">{{ title }}</h1>
-        {% if abstract %}{{ abstract | safe }}{% endif %}
-        <div class="seperator">
-            {%- if not hide_header_date -%}
-            <time data-pagefind-meta="date:{{ page.date | dateToFormat('DDD') }}" datetime="{{ page.date | dateToFormat('iso') }}">{% if growthStage === 'stub' %}Schedueld for {% endif %}{{ page.date | dateToFormat('DDD') }}</time>
-            {%- endif -%}
-            {%- if hide_meta !== true and readingTime.words > 0 -%}
-                <span>{{ readingTime.text }}</span>
-            {%- endif -%}
-            <hr class="bar" />
-            {% if tags | withoutTags(['writing']) | excludeSpecialTags(['type', 'resource']) | length > 0 %}
-            <p aria-label="Topics">
-                {% include "components/tag-list.njk" %}
-            </p>
-            {% endif %}
-        </div>
+<article class="post h-entry" data-pagefind-meta="type:{{ type }}" data-pagefind-filter="post">
+    <header class="post-header">
+        {% if typeInfo %}<a class="kicker" href="{{ typeInfo.permalink }}">{{ typeInfo.singular }}</a>{% endif %}
+        <h1 class="post-header__title p-name">{{ title }}</h1>
+        {% if abstract %}<p class="post-header__standfirst p-summary">{{ abstract | safe }}</p>{% endif %}
+{#        <div class="seperator">#}
+{#            {%- if not hide_header_date -%}#}
+{#            <time data-pagefind-meta="date:{{ page.date | dateToFormat('DDD') }}" datetime="{{ page.date | dateToFormat('iso') }}">{% if growthStage === 'stub' %}Schedueld for {% endif %}{{ page.date | dateToFormat('DDD') }}</time>#}
+{#            {%- endif -%}#}
+{#            {%- if hide_meta !== true and readingTime.words > 0 -%}#}
+{#                <span>{{ readingTime.text }}</span>#}
+{#            {%- endif -%}#}
+{#            <hr class="bar" />#}
+{#            {% if tags | withoutTags(['writing']) | excludeSpecialTags(['type', 'resource']) | length > 0 %}#}
+{#            <p aria-label="Topics">#}
+{#                {% include "components/tag-list.njk" %}#}
+{#            </p>#}
+{#            {% endif %}#}
+{#        </div>#}
     </header>
 
-    {% if toc_content %}
-    <aside class="toc">
-        <nav aria-label="Table of contents">
-            <h3>On this page</h3>
-            {{ toc_content | safe }}
-        </nav>
-    </aside>
-    {% endif %}
-    <aside data-pagefind-ignore>
-        <!--
+    <div class="post-layout{% if headings.length < 2 %} post-layout--no-toc{% endif %}">
+        <aside class="post-meta" aria-label="About this {{ (typeInfo.singular or 'post') | lower }}">
+            <dl>
+                {% if typeInfo %}
+                    <div>
+                        <dt>{{ typeInfo.singular }}</dt>
+                        <dd><a href="{{ typeInfo.permalink }}">View all {{ typeInfo.title | lower }}</a></dd>
+                    </div>
+                {% endif %}
+                <div>
+                    <dt>{% if growthStage === 'stub' %}Scheduled{% else %}Published{% endif %}</dt>
+                    <dd><time class="dt-published" data-pagefind-meta="date:{{ page.date | dateToFormat('DDD') }}" datetime="{{ page.date | dateToFormat('iso') }}">{{ page.date | dateToFormat('short') }}</time></dd>
+                </div>
+                {# TODO: go through all posts and standardise on using updated instead of modified #}
+                {% if updated %}
+                    <div>
+                        <dt>Updated</dt>
+                        <dd><time class="dt-updated" datetime="{{ updated | dateToFormat('iso') }}">{{ updated | dateToFormat('short') }}</time></dd>
+                    </div>
+                {% endif %}
+                {% if stageInfo %}
+                    <div>
+                        <dt>Growth</dt>
+                        <dd><a href="/growth/{{ growthStage }}/">{{ stageInfo.icon }} {{ stageInfo.title }}</a></dd>
+                    </div>
+                {% endif %}
+                {% if version %}
+                    <div>
+                        <dt>Version</dt>
+                        <dd class="mono">v{{ version }}</dd>
+                    </div>
+                {% endif %}
+                <div>
+                    <dt>Reading</dt>
+                    <dd>{{ readingTime.text }}</dd>
+                </div>
+                {% if (tags | topics).length %}
+                    <div>
+                        <dt>Topics</dt>
+                        <dd>{{ ui.topicList(tags) }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+        </aside>
+
+        <div class="prose e-content">
+            {% if draft %}
+                <aside class="callout callout--warning">
+                    <p class="callout__label">draft</p>
+                    <p>This is an unpublished draft and won’t appear in production builds.</p>
+                </aside>
+            {% endif %}
+            {% if growthStage === 'stub' %}
+                <div class="callout callout--warning">
+                    <p class="callout__label">Note</p>
+                    <p>This is a stub post to be filled out in the future. It has been created for the purpose of interlinking feel free to check out what links here from the list below to find related pages.</p>
+                </div>
+            {% endif %}
+            {{ content | safe }}
+        </div>
+
+        <aside class="post-aside" data-pagefind-ignore>
+            {% if headings.length >= 2 %}
+                <nav class="toc" aria-label="On this page">
+                    <p class="eyebrow">On this page</p>
+                    <ol>
+                        {% for heading in headings %}
+                            <li class="toc__item toc__item--h{{ heading.level }}">
+                                <a href="#{{ heading.id }}">{{ heading.text | safe }}</a>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </nav>
+            {% endif %}
+
+            {% if backlinks and backlinks.length %}
+                {{ ui.boxOpen('linked from') }}
+                <ul class="box__list">
+                    {% for link in backlinks %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+                </ul>
+                {{ ui.boxClose() }}
+            {% endif %}
+
+            <!--
         <div data-pagefind-ignore>
             First Published: {{ page.date | dateToFormat('DDD') }} in commit <a href="#">########</a>.<br/>
             Updated: {% if modified %}<time datetime="{{ modified.toISOString() }}">{{ modified | dateToFormat("DDD") }}</time>{% else %}Never{% endif %}<br/>
@@ -62,52 +145,61 @@
         </div>
         -->
 
-        {% if sidebar %}
-            {{ sidebar | safe }}
-        {% endif %}
+            {#        {% if sidebar %}#}
+            {#            {{ sidebar | safe }}#}
+            {#        {% endif %}#}
 
-        {% include "components/side-bars/series.njk" %}
+            {#        {% include "components/side-bars/series.njk" %}#}
 
-        {% if related.length %}
-            <section class="article-section__related" data-pagefind-ignore>
-                <h4>Similar Stories</h4>
-                <ol>
-                    {% for item in related | limit(3) %}
-                        <li><a href="{{ item.url }}">
-                            {{ item.data.title }}
-                        </a></li>
-                    {% endfor %}
-                </ol>
-            </section>
-        {% endif %}
+            {#        {% if related.length %}#}
+            {#            <section class="article-section__related" data-pagefind-ignore>#}
+            {#                <h4>Similar Stories</h4>#}
+            {#                <ol>#}
+            {#                    {% for item in related | limit(3) %}#}
+            {#                        <li><a href="{{ item.url }}">#}
+            {#                            {{ item.data.title }}#}
+            {#                        </a></li>#}
+            {#                    {% endfor %}#}
+            {#                </ol>#}
+            {#            </section>#}
+            {#        {% endif %}#}
 
-        {% include "components/side-bars/prev-next.njk" %}
-    </aside>
-
-    <div class="content">
-        {% if growthStage === 'stub' %}
-            <div class="markdown-alert markdown-alert-caution">
-                <p class="markdown-alert-title">Note</p>
-                <p>This is a stub post to be filled out in the future. It has been created for the purpose of interlinking feel free to check out what links here from the list below to find related pages.</p>
-            </div>
-        {% endif %}
-
-        {{ content | withoutElementsByQuery('.sidebar, .abstract, section.footnotes') | safe }}
+            {#        {% include "components/side-bars/prev-next.njk" %}#}
+        </aside>
     </div>
 
-    {% if backlinks.length or footnotes.length %}
-    <footer>
-        {{ footnotes | safe }}
-
-        {#    {% if tags | includesTag('wayback machine') %}#}
-        {#        <hr/>#}
-        {#        {% include "components/wayback-machine.njk" %}#}
-        {#    {% endif %}#}
-
-        {% if backlinks.length %}
-            {% include "components/backlinks.njk" %}
-        {% endif %}
+    <footer class="post-footer">
+        <p>Footer...</p>
     </footer>
-    {% endif %}
+
+
+
+{#    {% if toc_content %}#}
+{#    <aside class="toc">#}
+{#        <nav aria-label="Table of contents">#}
+{#            <h3>On this page</h3>#}
+{#            {{ toc_content | safe }}#}
+{#        </nav>#}
+{#    </aside>#}
+{#    {% endif %}#}
+
+
+{#    <div class="content">#}
+{#        {{ content | withoutElementsByQuery('.sidebar, .abstract, section.footnotes') | safe }}#}
+{#    </div>#}
+
+{#    {% if backlinks.length or footnotes.length %}#}
+{#    <footer>#}
+{#        {{ footnotes | safe }}#}
+
+{#        #}{#    {% if tags | includesTag('wayback machine') %}#}
+{#        #}{#        <hr/>#}
+{#        #}{#        {% include "components/wayback-machine.njk" %}#}
+{#        #}{#    {% endif %}#}
+
+{#        {% if backlinks.length %}#}
+{#            {% include "components/backlinks.njk" %}#}
+{#        {% endif %}#}
+{#    </footer>#}
+{#    {% endif %}#}
 </article>
-{% endblock %}

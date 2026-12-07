@@ -76,6 +76,15 @@ line, then right aligned trailing meta (date, rating).
     </div>
 {% endmacro %}
 
+{# List of topics prefixed with a hash #}
+{% macro topicList(tags, collections) %}
+    <ul class="tags">
+        {% for tag in tags | topics %}
+            <li><a class="tag" href="/topic/{{ tag | slugify }}/">#{{ tag }}</a></li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
 {# Sidebar Box with terminal style heading. Inspired by anil.recoil.org #}
 {% macro boxOpen(title) %}<section class="box"><h2 class="box__title"><span class="prompt" aria-hidden="true">&gt;_</span> {{ title }}</h2>{% endmacro %}
 {% macro boxClose() %}</section>{% endmacro %}

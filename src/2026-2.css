@@ -408,6 +408,7 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     .archive__groups { grid-column: 1; }
 }
 
+/* Writing filter pill things */
 .filter-nav {
     display: flex;
     flex-wrap: wrap;
@@ -466,9 +467,73 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 .filter-nav a[aria-current] .count,
 .pill[aria-pressed="true"] .pill__count { background: color-mix(in srgb, var(--bg) 22%, transparent); }
 
+/* Tags/Topics list the hover styles are overloaded on post pages by the sidebar hover */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag { text-decoration: none; color: var(--ink-2); }
+.tag:hover { color: var(--accent); }
+
 /* ==========================================================================
    5. Articles (post layout, prose, toc and sidebar boxes)
    ========================================================================== */
+
+.post-header {
+    width: min(100% - 2 * var(--gutter), 52rem);
+    margin: 0 auto clamp(2.5rem, 7vw, 5rem);
+    text-align: center;
+}
+
+.post-header .kicker { display: inline-block; margin-bottom: 1.25rem; }
+
+.post-header__title {
+    font-size: clamp(2.25rem, 6.5vw, 4.25rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+}
+
+.post-header__standfirst {
+    max-width: 36rem;
+    margin: 1.5rem auto 0;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
+/* Three columns: meta, body and contents (similar to brandur.org & zed.dev) */
+.post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, var(--measure)) minmax(0, 13rem);
+    justify-content: center;
+    gap: 2.5rem;
+    width: min(100% - 2 * var(--gutter), 78rem);
+    margin-inline: auto;
+}
+
+.post-meta { text-align: right; font-size: .8125rem; }
+
+.post-meta dl {
+    margin: 0;
+    padding-right: 1.25rem;
+    border-right: 1px solid var(--rule);
+}
+
+.post-meta dl > div { padding: .9rem 0; }
+.post-meta dl > div + div { border-top: 1px solid var(--rule); }
+.post-meta dl > div:first-child { padding-top: .15rem; }
+.post-meta dt { font-weight: 600; color: var(--ink); }
+.post-meta dd { margin: .15rem 0 0; color: var(--ink-2); }
+.post-meta dd a { text-decoration: none; }
+.post-meta dd a:hover { color: var(--ink); text-decoration: underline; }
+.post-meta .tags { justify-content: flex-end; }
 
 .page-aside {
     display: grid;
@@ -494,6 +559,38 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 .toc a { text-decoration: none; color: var(--ink-2); }
 .toc a:hover, .toc a[aria-current] { color: var(--ink); }
 .toc a[aria-current] { font-weight: 600; }
+
+@media (max-width: 70rem) {
+    .post-layout { grid-template-columns: minmax(0, 11rem) minmax(0, var(--measure)); }
+    .post-aside { grid-column: 2; }
+    .toc { position: static; }
+}
+
+@media (max-width: 52rem) {
+    .post-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .post-aside { grid-column: 1; }
+    .post-meta { text-align: left; }
+    .post-meta dl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 2rem;
+        padding: 0 0 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+    }
+    .post-meta dl > div,
+    .post-meta dl > div + div { padding: 0; border: 0; }
+    .post-meta .tags { justify-content: flex-start; }
+}
+
+.post-layout--no-toc .post-aside:empty { display: none; }
+
+.post-footer {
+    width: min(100% - 2 * var(--gutter), var(--measure));
+    margin: 4rem auto 0;
+    display: grid;
+    gap: 3rem;
+}
 
 /* Prose */
 .prose {
@@ -582,6 +679,22 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 }
 
 .prose small { font-size: .8em; color: var(--ink-3); }
+
+/* Footnotes */
+.prose .footnotes {
+    margin-top: 3em;
+    padding-top: 1.5em;
+    border-top: 1px solid var(--rule);
+    font-size: .85em;
+    color: var(--ink-2);
+}
+
+.prose .footnotes-list { padding-left: 1.2em; }
+.footnote-ref a, .footnote-backref {
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: .8em;
+}
 
 /* Terminal style sidebar boxes (anil.recoil.org) */
 .box {
