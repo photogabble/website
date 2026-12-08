@@ -1,0 +1,20 @@
+---
+layout: layouts/base-2026.njk
+title: Lists
+description: Yes, I'm a Digital Magpie
+tint: sage
+eleventyImport:
+  collections: ["lists"]
+---
+{% import "partials/components.njk" as ui %}
+
+<div class="wrap">
+    {{ ui.hero(title, description) }}
+
+    <section class="prose intro-blurb">
+        Being that this website is a digital garden, it's natural for it to grow collections of *things*. This is further amplified by my tendency to transform into a digital magpie and go on week long digital spelunking sessions, collecting many, many things as a result.
+    </section>
+
+{#  TODO: add list group of lists... #}
+
+</div>
