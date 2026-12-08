@@ -358,6 +358,14 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
     font-variant-numeric: tabular-nums;
 }
 
+.rows--numbered { counter-reset: part; }
+.rows--numbered .row::before {
+    counter-increment: part;
+    content: counter(part, decimal-leading-zero);
+    color: var(--ink-3);
+    font-size: .75rem;
+}
+
 @media (max-width: 40rem) {
     .row { flex-wrap: wrap; row-gap: .1rem; }
     .row__title { flex-basis: 100%; }

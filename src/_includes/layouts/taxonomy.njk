@@ -16,5 +16,12 @@ layout: layouts/base-2026.njk
 
     {# TODO: add listings for button board, ordered series and bookmarks? #}
 
-    {{ ui.yearArchive(items, true) }}
+    {% if listing == 'ordered' %}
+        {{ ui.sectionHead('In this series', items.length + ' parts') }}
+        <ol class="rows rows--numbered">
+            {% for item in items %}{{ ui.postRow(item, false, 'short') }}{% endfor %}
+        </ol>
+    {% else %}
+        {{ ui.yearArchive(items, true) }}
+    {% endif %}
 </div>

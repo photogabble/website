@@ -1,0 +1,22 @@
+---
+layout: layouts/base-2026.njk
+title: Series
+description: Long running writing projects and multipart tutorial series.
+eleventyImport:
+  collections: ["series"]
+---
+{% import "partials/components.njk" as ui %}
+
+<div class="wrap">
+    {{ ui.masthead(title, description) }}
+
+    <section class="prose intro-blurb">
+        <p>Series pages are a form of <strong>Anchor Page</strong> that act as a contents page and introduction to a chronological series of notes about a related subject. At time of adding this functionality to the digital garden it's content was quite sparse. I intend on using this functionality more in the future.</p>
+    </section>
+
+    <ol class="rows">
+        {% for series in collections.series %}
+            {{ ui.row(series.url, series.title, series.items.length + ' parts', '<span class="row__desc">' + (series.description or '') + '</span>') }}
+        {% endfor %}
+    </ol>
+</div>

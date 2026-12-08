@@ -8,28 +8,16 @@
  *
  */
 export default {
-  // Do not show related notes
-  show_related: false,
-  // Do not show prev/next links
-  show_prev_next: false,
-
-  // Do not include in RSS Feed
-  excludeFromFeed: true,
-
   // Tagged as special topic type, these aren't regular pages
   tags: ['type/series'],
-
-  // Do not display page meta data
-  hide_meta: true,
-  folder: ['writing', {title: 'series', href: '/series/'}],
-
-  layout: 'layouts/page-index.njk',
-  sidebar_component: 'list-table',
-
-  // TODO: complete eleventy computed data to be volume aware?
+  listing: 'ordered',
   eleventyComputed: {
-    permalink(data) {
-      return `series/${data.page.fileSlug}/`;
+    kicker: () => '<a href="/series/">Series</a>',
+    permalink: data => `series/${data.page.fileSlug}/`,
+    items(data) {
+      // TODO: remove sidebar_topic, for series_tag
+      const tag = data.series_tag ?? data.sidebar_topic ?? `series/${data.page.fileSlug}`;
+      return data.collections[tag] ?? [];
     },
   },
 }
