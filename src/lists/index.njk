@@ -12,9 +12,24 @@ eleventyImport:
     {{ ui.hero(title, description) }}
 
     <section class="prose intro-blurb">
-        Being that this website is a digital garden, it's natural for it to grow collections of *things*. This is further amplified by my tendency to transform into a digital magpie and go on week long digital spelunking sessions, collecting many, many things as a result.
+        Being that this website is a digital garden, it's natural for it to grow collections of <em>things</em>. This is further amplified by my tendency to transform into a digital magpie and go on week long digital spelunking sessions, collecting many, many things as a result.
     </section>
 
-{#  TODO: add list group of lists... #}
+    {% for key, group in metadata.listGroups %}
+        {% set lists = collections.lists | whereKeyEquals('category', key) %}
+        {% if lists.length %}
+            <section class="list-group">
+                {{ ui.sectionHead(group.title, group.description) }}
+
+                <ol class="rows">
+                    {% for list in lists %}
+                        {% if list.items.length %}
+                            {{ ui.row(list.url, list.title, list.items.length + ' items', '<span class="row__desc">' + (list.description or '') + '</span>') }}
+                        {% endif %}
+                    {% endfor %}
+                </ol>
+            </section>
+        {% endif %}
+    {% endfor %}
 
 </div>

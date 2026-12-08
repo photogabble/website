@@ -488,6 +488,8 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 .tag { text-decoration: none; color: var(--ink-2); }
 .tag:hover { color: var(--accent); }
 
+.list-group + .list-group { margin-top: 3rem; }
+
 /* ==========================================================================
    5. Articles (post layout, prose, toc and sidebar boxes)
    ========================================================================== */
