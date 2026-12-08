@@ -11,6 +11,7 @@ layout: layouts/base-2026.njk
 {% set typeInfo = type | typeMeta %}
 {% set growthStage = tags | specialTagValue('stage') %}
 {% set stageInfo = metadata.stages[growthStage] %}
+{% set seriesTag = tags | specialTagValue('series') %}
 
 {% if content_extra %}
     {% set content = [content, content_extra] | join %}
@@ -74,6 +75,12 @@ layout: layouts/base-2026.njk
                         <dd><time class="dt-updated" datetime="{{ updated | dateToFormat('iso') }}">{{ updated | dateToFormat('short') }}</time></dd>
                     </div>
                 {% endif %}
+                {% if reviewed %}
+                    <div>
+                        <dt>Reviewed</dt>
+                        <dd><time class="dt-reviewed" datetime="{{ reviewed | dateToFormat('iso') }}">{{ reviewed | dateToFormat('short') }}</time></dd>
+                    </div>
+                {% endif %}
                 {% if stageInfo %}
                     <div>
                         <dt>Growth</dt>
@@ -129,6 +136,19 @@ layout: layouts/base-2026.njk
                 </nav>
             {% endif %}
 
+            {% if seriesTag %}
+                {% set series = collections.series | whereKeyEquals('tag', 'series/' + seriesTag) | first %}
+                {% if series %}
+                    {{ ui.boxOpen(series.title) }}
+                    <ol class="box__list box__list--numbered">
+                        {% for item in series.items %}
+                            <li>{% if item.url == page.url %}<strong aria-current="page">{{ item.data.title }}</strong>{% else %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% endif %}</li>
+                        {% endfor %}
+                    </ol>
+                    {{ ui.boxClose() }}
+                {% endif %}
+            {% endif %}
+
             {% if backlinks and backlinks.length %}
                 {{ ui.boxOpen('linked from') }}
                 <ul class="box__list">
@@ -136,14 +156,6 @@ layout: layouts/base-2026.njk
                 </ul>
                 {{ ui.boxClose() }}
             {% endif %}
-
-            <!--
-        <div data-pagefind-ignore>
-            First Published: {{ page.date | dateToFormat('DDD') }} in commit <a href="#">########</a>.<br/>
-            Updated: {% if modified %}<time datetime="{{ modified.toISOString() }}">{{ modified | dateToFormat("DDD") }}</time>{% else %}Never{% endif %}<br/>
-            {% if reviewed %}Reviewed: {{ reviewed | dateToFormat('DDD') }}{% endif %}
-        </div>
-        -->
 
             {#        {% if sidebar %}#}
             {#            {{ sidebar | safe }}#}
@@ -170,36 +182,15 @@ layout: layouts/base-2026.njk
 
     <footer class="post-footer">
         <p>Footer...</p>
+        {#    {% if tags | includesTag('wayback machine') %}#}
+        {#        <hr/>#}
+        {#        {% include "components/wayback-machine.njk" %}#}
+        {#    {% endif %}#}
     </footer>
-
-
-
-{#    {% if toc_content %}#}
-{#    <aside class="toc">#}
-{#        <nav aria-label="Table of contents">#}
-{#            <h3>On this page</h3>#}
-{#            {{ toc_content | safe }}#}
-{#        </nav>#}
-{#    </aside>#}
-{#    {% endif %}#}
 
 
 {#    <div class="content">#}
 {#        {{ content | withoutElementsByQuery('.sidebar, .abstract, section.footnotes') | safe }}#}
 {#    </div>#}
 
-{#    {% if backlinks.length or footnotes.length %}#}
-{#    <footer>#}
-{#        {{ footnotes | safe }}#}
-
-{#        #}{#    {% if tags | includesTag('wayback machine') %}#}
-{#        #}{#        <hr/>#}
-{#        #}{#        {% include "components/wayback-machine.njk" %}#}
-{#        #}{#    {% endif %}#}
-
-{#        {% if backlinks.length %}#}
-{#            {% include "components/backlinks.njk" %}#}
-{#        {% endif %}#}
-{#    </footer>#}
-{#    {% endif %}#}
 </article>
