@@ -2,7 +2,7 @@ import {dateToFormat} from "../../lib/filters.js";
 
 export default {
   draft: false,
-  layout: "layouts/page-now.njk",
+  layout: "layouts/now.njk",
   tags: ['now'],
   tint: 'sage',
   eleventyComputed: {
