@@ -24,20 +24,14 @@ export default {
   list_category: 'collection',
 
   // Most lists use the list page layout
-  layout: 'layouts/page-index.njk',
+  layout: 'layouts/taxonomy.njk',
 
   eleventyComputed: {
-    permalink(data) {
-      return (data.permalink === '')
-        ? `/lists/${data.page.fileSlug}/`
-        : data.permalink;
-    },
-
+    kicker: () => '<a href="/lists/">Lists</a>',
+    permalink: data => data.permalink || `/lists/${data.page.fileSlug}/`,
     items(data) {
-      if (!data.collections.lists) return [];
       const slug = data.list_slug ?? data.page.fileSlug;
-      const list = data.collections.lists.find(list => list.slug === slug);
-      return list?.items ?? [];
+      return (data.collections.lists ?? []).find(list => list.slug === slug)?.items ?? [];
     },
   },
 }
