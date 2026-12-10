@@ -4,7 +4,6 @@ layout: layouts/base-2026.njk
 {#
   Landing page for a grouping of content such as a topic, series or growth stage.
 #}
-
 {% import "partials/components.njk" as ui %}
 
 <div class="wrap">
@@ -21,6 +20,22 @@ layout: layouts/base-2026.njk
         <ol class="rows rows--numbered">
             {% for item in items %}{{ ui.postRow(item, false, 'short') }}{% endfor %}
         </ol>
+    {% elif listing == 'books' %}
+        {% set read = items | whereKeyEquals('shelf', 'read') %}
+        {% set reading = items | whereKeyEquals('shelf', 'reading') %}
+
+        {% if reading.length %}
+            <section class="shelf-section">
+                {{ ui.sectionHead('Currently reading', reading.length | plural('book')) }}
+{#                {{ shelf(reading) }}#}
+            </section>
+        {% endif %}
+
+        <pre>READ ITEMS: {{ read.length }} / READING ITEMS: {{ reading.length }}</pre>
+    {% elif listing == 'buttons' %}
+        <pre>TODO: insert button board</pre>
+        {% elif listing == 'grid' %}
+        <pre>TODO: insert grid layout</pre>
     {% else %}
         {{ ui.yearArchive(items, true) }}
     {% endif %}
