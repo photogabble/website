@@ -756,6 +756,11 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
    6. Digital Garden (books, films, quotes, network, etc)
    ========================================================================== */
 
+.stars { display: inline-flex; gap: .05em; letter-spacing: 0; }
+.star { color: var(--ink); }
+.star.is-empty { color: var(--rule-strong); }
+.star.is-half { background: linear-gradient(90deg, var(--ink) 50%, var(--rule-strong) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
 /* Book cover pretty much directly copied from cypherpunkbooks.com <3  */
 .book-cover {
     --cover: hsl(var(--hue) 45% 28%);

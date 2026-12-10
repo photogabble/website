@@ -28,7 +28,7 @@ layout: layouts/base-2026.njk
                         {% if book.pages %} · {{ book.pages }} pages{% endif %}
                     </span>
                     {% if review and review.data.rating %}
-                        <span class="shelf__meta mono">{{ review.data.rating | ratingToStars }}</span>
+                        <span class="shelf__meta mono">{{ review.data.rating | ratingToStars | safe }}</span>
                     {% endif %}
                 </a>
             </li>
