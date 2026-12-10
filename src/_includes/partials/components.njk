@@ -85,6 +85,25 @@ line, then right aligned trailing meta (date, rating).
     </ul>
 {% endmacro %}
 
+{#
+    Book Cover: will generate one similar to cypherpunkbooks.com if a cover image is not provided.
+    Supports `colour_hue` and `colour` attributes for colouring the generated cover.
+#}
+{% macro bookCover(book, size) %}
+    {% set h = book.title | hue %}
+    <span class="book-cover book-cover--{{ size or 'md' }}" style="--hue: {{ book.colour_hue or h }};{% if book.colour %} --cover: {{ book.colour }};{% endif %}">
+        {% if book.cover %}
+            <img src="{{ book.cover.url }}" alt="" loading="lazy" decoding="async">
+        {% else %}
+            <span class="book-cover__series">{{ book.publishers }}</span>
+            <span class="book-cover__title">{{ book.title }}</span>
+            {% if book.authors %}<span class="book-cover__author">{{ book.authors }}</span>{% endif %}
+            {# TODO: publishedDate is sometimes YYYY and sometimes YYYY-MM-DD, it needs normalising! #}
+            {% if book.publishedDate %}<span class="book-cover__year">{{ book.publishedDate }}</span>{% endif %}
+        {% endif %}
+    </span>
+{% endmacro %}
+
 {# Sidebar Box with terminal style heading. Inspired by anil.recoil.org #}
 {% macro boxOpen(title) %}<section class="box"><h2 class="box__title"><span class="prompt" aria-hidden="true">&gt;_</span> {{ title }}</h2>{% endmacro %}
 {% macro boxClose() %}</section>{% endmacro %}

@@ -756,6 +756,53 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
    6. Digital Garden (books, films, quotes, network, etc)
    ========================================================================== */
 
+/* Book cover pretty much directly copied from cypherpunkbooks.com <3  */
+.book-cover {
+    --cover: hsl(var(--hue) 45% 28%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: .25rem;
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    overflow: hidden;
+    padding: 12% 10% 10% 14%;
+    border-radius: 3px 6px 6px 3px;
+    background:
+            linear-gradient(90deg, rgb(0 0 0 / .28) 0, rgb(255 255 255 / .12) 3%, rgb(0 0 0 / .08) 6%, transparent 9%),
+            radial-gradient(120% 80% at 30% 10%, rgb(255 255 255 / .16), transparent 60%),
+            linear-gradient(180deg, transparent 40%, rgb(0 0 0 / .45)),
+            var(--cover);
+    color: #fff;
+    font-family: var(--sans);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 14px 28px -14px rgb(0 0 0 / .45);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.book-cover__series { font: 600 .55em/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.book-cover__title { font: 600 1.05em/1.08 var(--sans); letter-spacing: -0.01em; text-wrap: balance; }
+.book-cover__author, .book-cover__year { font-size: .65em; opacity: .85; }
+.book-cover__year { font-family: var(--mono); }
+
+/* Add some spacing between book shelves */
+.shelf-section + .shelf-section {margin-top: 3.5rem;}
+
+.shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 2.25rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.shelf__item a { display: grid; gap: .25rem; text-decoration: none; }
+.shelf__item .book-cover { margin-bottom: .6rem; }
+.shelf__title { font-weight: 500; line-height: 1.3; }
+.shelf__meta { color: var(--ink-3); font-size: .75rem; }
+
 /* ==========================================================================
    7. Utilities and Misc styles that don't fit in above
    ========================================================================== */
