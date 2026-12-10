@@ -39,6 +39,15 @@ export default async function () {
           continue;
         }
 
+        // "Normalise" the publishedDate into a year. It looks like Bookwyrm return either a YYYY or YYYY-MM-DD
+        // formatted date for each book. The below is a silly, fragile method without validation of the input
+        // data; but it works... for now.
+        if (item.publishedDate) {
+          item.publishedYear = item.publishedDate.length === '4'
+            ? item.publishedDate
+            : item.publishedDate.substring(0, 4);
+        }
+
         const authors = await Promise.all(item.authors.map(async id => {
           const found = allAuthors.find(author => author.id === id);
           if (found) return found;

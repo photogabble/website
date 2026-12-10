@@ -97,9 +97,10 @@ line, then right aligned trailing meta (date, rating).
         {% else %}
             <span class="book-cover__series">{{ book.publishers }}</span>
             <span class="book-cover__title">{{ book.title }}</span>
-            {% if book.authors %}<span class="book-cover__author">{{ book.authors }}</span>{% endif %}
-            {# TODO: publishedDate is sometimes YYYY and sometimes YYYY-MM-DD, it needs normalising! #}
-            {% if book.publishedDate %}<span class="book-cover__year">{{ book.publishedDate }}</span>{% endif %}
+            {% if book.authors %}<span class="book-cover__author">
+                {% for author in book.authors %}{{ author.name }}{{ "," if not loop.last }}{% endfor %}
+            </span>{% endif %}
+            {% if book.publishedYear %}<span class="book-cover__year">{{ book.publishedYear }}</span>{% endif %}
         {% endif %}
     </span>
 {% endmacro %}
