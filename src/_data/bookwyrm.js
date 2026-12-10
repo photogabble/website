@@ -1,4 +1,5 @@
 import EleventyFetch from '@11ty/eleventy-fetch';
+import chalk from 'chalk';
 
 // TODO: refactor into 11ty plugin
 
@@ -19,7 +20,10 @@ export default async function () {
     while (nextPage) {
       let url = `https://bookwyrm.social/user/${username}/shelf/${shelf}.json?page=${nextPage}`;
 
-      console.log('[@photogabble/bookwyrm]', `Fetching bookwyrm shelf [${shelf}/${nextPage}]`);
+      console.log(
+        chalk.blue('[@photogabble/bookwyrm]'),
+        `Fetching bookwyrm shelf [${shelf}/${nextPage}]`
+      );
 
       const data = await EleventyFetch(url, fetchConfig);
 
@@ -27,7 +31,11 @@ export default async function () {
 
       for (const item of data.orderedItems) {
         if (!item.openlibraryKey) {
-          console.warn('[@photogabble/bookwyrm]', 'WARNING', `Book ${item.title} <${item.id}> has no open library key set, skipping.`)
+          console.warn(
+            chalk.blue('[@photogabble/bookwyrm]'),
+            chalk.yellow('WARNING'),
+            `Book ${item.title} <${item.id}> has no open library key set, skipping.`
+          );
           continue;
         }
 
