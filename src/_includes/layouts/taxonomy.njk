@@ -6,6 +6,36 @@ layout: layouts/base-2026.njk
 #}
 {% import "partials/components.njk" as ui %}
 
+{% macro shelf(books) %}
+    <ul class="shelf">
+        {% for book in books %}
+            {# TODO: we need a books collection (set?) so this can be a much quicker lookup #}
+            {% set review = collections.all | whereKeyEquals('fileSlug', book.openlibraryKey) | first %}
+            {% if review %}
+                {% set href = review.url %}
+                {% set label = 'View' + book.title + ' review' %}
+            {% else %}
+                {% set href = book.id %}
+                {% set label = 'View' + book.title + ' on bookwyrm.social' %}
+            {% endif %}
+
+            <li class="shelf__item">
+                <a href="{{ href }}" aria-label="{{ label }}">
+                    {{ ui.bookCover(book) }}
+                    <span class="shelf__title">{{ book.title }}</span>
+                    <span class="shelf__meta mono">
+                        {% for author in book.authors %}{{ author.name }}{{ "," if not loop.last }}{% endfor %}
+                        {% if book.pages %} · {{ book.pages }} pages{% endif %}
+                    </span>
+                    {% if review and review.data.rating %}
+                        <span class="shelf__meta mono">{{ review.data.rating | ratingToStars }}</span>
+                    {% endif %}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
 <div class="wrap">
     {{ ui.hero(title, (description or sub_title), kicker) }}
 
@@ -23,15 +53,30 @@ layout: layouts/base-2026.njk
     {% elif listing == 'books' %}
         {% set read = items | whereKeyEquals('shelf', 'read') %}
         {% set reading = items | whereKeyEquals('shelf', 'reading') %}
+        {% set unread = items | whereKeyEquals('shelf', 'to-read') %}
 
         {% if reading.length %}
             <section class="shelf-section">
                 {{ ui.sectionHead('Currently reading', reading.length | plural('book')) }}
-{#                {{ shelf(reading) }}#}
+                {{ shelf(reading) }}
             </section>
         {% endif %}
 
-        <pre>READ ITEMS: {{ read.length }} / READING ITEMS: {{ reading.length }}</pre>
+        {% if read.length %}
+            <section class="shelf-section">
+                {% set pageCount = read | sum('pages') %}
+                {{ ui.sectionHead('Read', (read.length | plural('book')) + ((' · ' + (pageCount | plural('page'))) if pageCount else '')) }}
+                {{ shelf(read) }}
+            </section>
+        {% endif %}
+
+        {% if unread.length %}
+            <section class="shelf-section">
+                {% set pageCount = unread | sum('pages') %}
+                {{ ui.sectionHead('Unread', (unread.length | plural('book')) + ((' · ' + (pageCount | plural('page'))) if pageCount else '')) }}
+                {{ shelf(unread) }}
+            </section>
+        {% endif %}
     {% elif listing == 'buttons' %}
         <pre>TODO: insert button board</pre>
         {% elif listing == 'grid' %}

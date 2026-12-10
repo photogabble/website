@@ -5,8 +5,6 @@ description: What I am reading and what I have read.
 index_navigation: reading-view-toggle
 sidebar_component: books
 sidebar_shelves: ['read', 'reading']
-list_category: media
-list_style: none
 listing: books
 permalink: /books/
 tags:
