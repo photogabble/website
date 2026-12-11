@@ -1,0 +1,52 @@
+---
+layout: layouts/base-2026.njk
+title: My Projects
+description: Things I am working on, in various stages of construction and/or neglect.
+tint: peach
+tags: ['type/index']
+---
+{% import "partials/components.njk" as ui %}
+{% set projects = collections['type/project'] | newest %}
+
+{% macro shelf(items) %}
+    <ul class="card-grid">
+        {% for item in items %}
+            {% set status = item.data.tags | specialTagValue('status') or item.data.status %}
+            {% set language = item.data.tags | specialTagValue('language') or item.data.language %}
+            <li class="card">
+                <a class="card__link" href="{{ item.url }}">
+                    <span class="card__eyebrow mono">{{ language or 'Project' }}{% if status %} · {{ status }}{% endif %}</span>
+                    <span class="card__title">{{ item.data.title }}</span>
+                    {% if item.data.description %}<span class="card__text">{{ item.data.description }}</span>{% endif %}
+                    <span class="card__meta mono">{{ item.date | dateToFormat('monthYear') }}</span>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
+<div class="wrap">
+    {{ ui.hero(title, description) }}
+
+    <div class="prose intro-blurb">
+        <p>Over the past few decades I have managed to collect an ever-growing pile of personal projects which are now distributed across several organisations on GitHub with the most notable being:</p>
+        <ul>
+            <li><a href="https://github.com/carbontwelve?tab=repositories">@carbonwelve (115 repositories)</a>, a lot of these are small toy projects where I have tinkered with an idea or technology and then abandoned it</li>
+            <li><a href="https://github.com/orgs/photogabble/repositories">photogabble (62 repositories)</a>, the majority of these are in active development (albeit slow). I'm proud of most of the code here</li>
+            <li><a href="https://github.com/orgs/tapestry-cloud/repositories">tapestry-cloud(12 repositories)]</a>, gets an honorable mention as the first massive personal project that I worked on. If I didn't enjoy using 11ty as much as I do, I would restart working on Tapestry</li>
+        </ul>
+    </div>
+
+    {% set active = projects | whereNotTagged('status/abandoned') %}
+    <section class="shelf-section">
+        {{ ui.sectionHead('In various stages of active development', active.length | plural('project')) }}
+        {{ shelf(active) }}
+    </section>
+
+    {% set abandoned = projects | whereTagged('status/abandoned') %}
+    <section class="shelf-section">
+        {{ ui.sectionHead('Abandoned Ideas', abandoned.length | plural('project')) }}
+        {{ shelf(abandoned) }}
+    </section>
+</div>
+

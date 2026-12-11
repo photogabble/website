@@ -490,6 +490,34 @@ code, kbd, samp, pre { font-family: var(--mono); font-size: .875em; }
 
 .list-group + .list-group { margin-top: 3rem; }
 
+/* Content cards, used for resources and projects */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card__link {
+    display: grid;
+    gap: .5rem;
+    height: 100%;
+    padding: 1.25rem 1.35rem;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    text-decoration: none;
+    transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.card__link:hover { box-shadow: inset 0 0 0 1px var(--rule-strong); transform: translateY(-2px); }
+.card__eyebrow { font-size: .75rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.card__title { font: 500 1.375rem/1.2 var(--serif); }
+.card__text { color: var(--ink-2); font-size: .9375rem; }
+.card__meta { color: var(--ink-3); font-size: .75rem; align-self: end; }
+
 /* ==========================================================================
    5. Articles (post layout, prose, toc and sidebar boxes)
    ========================================================================== */
